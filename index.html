@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>🦁 Jaguar Panel</title>
+
+    <!-- ============================================
+    META PIXEL CODE - UPDATED
+    ============================================ -->
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1561564572272662');
+    fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1561564572272662&ev=PageView&noscript=1"/>
+    </noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- ============================================
+    PIXEL CONVERSION TRACKING (Button Clicks)
+    ============================================ -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const btnPrimary = document.getElementById('joinBtnPrimary');
+        const btnSecondary = document.getElementById('joinBtnSecondary');
+
+        function fireLeadEvent(buttonType) {
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'Lead', {
+                    content_name: 'Jaguar Panel Join',
+                    content_category: 'Telegram Channel',
+                    button_type: buttonType,
+                    currency: 'USD',
+                    value: 1.00
+                });
+                fbq('trackCustom', 'TelegramButtonClick', {
+                    button_type: buttonType,
+                    page: 'Jaguar Panel'
+                });
+                console.log('✅ Meta Pixel: Lead event fired - ' + buttonType);
+            }
+        }
+
+        if (btnPrimary) {
+            btnPrimary.addEventListener('click', function() {
+                fireLeadEvent('Primary Button');
+            });
+        }
+
+        if (btnSecondary) {
+            btnSecondary.addEventListener('click', function() {
+                fireLeadEvent('Secondary Button');
+            });
+        }
+
+        // Engagement tracking (5 seconds)
+        setTimeout(function() {
+            if (typeof fbq !== 'undefined') {
+                fbq('trackCustom', 'PageEngagement', {
+                    time_spent: '5_seconds',
+                    page: 'Jaguar Panel'
+                });
+                console.log('✅ Meta Pixel: Engagement event fired');
+            }
+        }, 5000);
+
+        console.log('✅ Meta Pixel ID: 1561564572272662');
+        console.log('✅ Pixel tracking active');
+    });
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ============================================
+           RESET & BASE
+        ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: #f0f4ff;
+            position: relative;
+        }
+
+        /* ============================================
+           SOFT BLUE BACKGROUND
+        ============================================ */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(0, 100, 255, 0.06), transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(100, 0, 255, 0.04), transparent 50%),
+                #f0f4ff;
+            z-index: 0;
+        }
+
+        /* ============================================
+           MAIN CARD - PURE WHITE
+        ============================================ */
+        .card {
+            max-width: 480px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px;
+            padding: 40px 32px 32px;
+            box-shadow:
+                0 20px 60px rgba(0, 50, 150, 0.08),
+                0 8px 20px rgba(0, 50, 150, 0.04);
+            position: relative;
+            z-index: 1;
+            animation: cardIn 0.6s ease-out;
+            text-align: center;
+            border: 1px solid rgba(0, 100, 255, 0.04);
+        }
+
+        @keyframes cardIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ============================================
+           LOGO
+        ============================================ */
+        .logo-wrapper {
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(0, 100, 255, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 100, 255, 0.06);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           BRAND - DARK TEXT
+        ============================================ */
+        .brand-name {
+            font-size: 32px;
+            font-weight: 900;
+            color: #1a1a2e;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .brand-name .highlight {
+            background: linear-gradient(135deg, #0066ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-sub {
+            font-size: 13px;
+            color: #8892b0;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* ============================================
+           BADGE
+        ============================================ */
+        .elite-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0066ff, #7c3aed);
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 10px auto 14px;
+            box-shadow: 0 4px 15px rgba(0, 100, 255, 0.15);
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* ============================================
+           DIVIDER
+        ============================================ */
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #0066ff, #7c3aed);
+            margin: 8px auto 16px;
+            border-radius: 10px;
+        }
+
+        /* ============================================
+           STATS - CLEAN
+        ============================================ */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 14px 0 22px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 26px;
+            font-weight: 900;
+            color: #1a1a2e;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #8892b0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* ============================================
+           BUTTONS - 2 BUTTONS
+        ============================================ */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 6px 0 14px;
+        }
+
+        /* Primary Button - Blue Gradient */
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            background: linear-gradient(135deg, #0066ff, #7c3aed);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0, 100, 255, 0.20);
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.05) 50%,
+                transparent 70%);
+            animation: shimmerBtn 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmerBtn {
+            0% { transform: translateX(-100%) rotate(35deg); }
+            100% { transform: translateX(100%) rotate(35deg); }
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 100, 255, 0.30);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+            flex-shrink: 0;
+        }
+
+        /* Secondary Button - Outline */
+        .btn-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: transparent;
+            color: #4a5a7a;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 24px;
+            border: 1.5px solid rgba(0, 100, 255, 0.10);
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 100, 255, 0.03);
+            border-color: rgba(0, 100, 255, 0.20);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary svg {
+            width: 18px;
+            height: 18px;
+            fill: #8892b0;
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           TIMER
+        ============================================ */
+        .timer-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px 18px;
+            background: #f8faff;
+            border-radius: 60px;
+            border: 1px solid rgba(0, 100, 255, 0.04);
+        }
+
+        .timer-icon {
+            font-size: 16px;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .timer-text {
+            font-size: 13px;
+            color: #8892b0;
+            font-weight: 500;
+        }
+
+        .timer-count {
+            font-size: 24px;
+            font-weight: 900;
+            color: #0066ff;
+            padding: 0 10px;
+            min-width: 34px;
+            text-align: center;
+            animation: timerPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ============================================
+           FEATURES
+        ============================================ */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 6px 2px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: scale(1.05);
+        }
+
+        .feature-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .feature-label {
+            font-size: 10px;
+            color: #8892b0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+
+        @media (min-width: 768px) {
+            .card {
+                max-width: 520px;
+                padding: 48px 40px 36px;
+                border-radius: 56px;
+            }
+            .logo-img {
+                width: 120px;
+                height: 120px;
+            }
+            .brand-name {
+                font-size: 38px;
+            }
+            .btn-primary {
+                font-size: 20px;
+                padding: 18px 28px;
+            }
+            .btn-secondary {
+                font-size: 17px;
+                padding: 16px 28px;
+            }
+            .stat-number {
+                font-size: 30px;
+            }
+            .stats {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .card {
+                padding: 28px 18px 22px;
+                border-radius: 36px;
+            }
+            .logo-img {
+                width: 80px;
+                height: 80px;
+            }
+            .brand-name {
+                font-size: 26px;
+            }
+            .btn-primary {
+                font-size: 16px;
+                padding: 14px 18px;
+            }
+            .btn-secondary {
+                font-size: 14px;
+                padding: 12px 18px;
+            }
+            .stats {
+                gap: 16px;
+            }
+            .stat-number {
+                font-size: 20px;
+            }
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .timer-count {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="bg-layer"></div>
+
+    <!-- MAIN CARD -->
+    <div class="card">
+
+        <!-- LOGO -->
+        <div class="logo-wrapper">
+            <img
+                src="https://jailerads.in/wp-content/uploads/2026/07/6266956119729180641-1.jpg"
+                alt="Jaguar Panel"
+                class="logo-img"
+                id="logoImage"
+                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23f0f4ff%22 stroke=%22%230066ff%22 stroke-width=%223%22/%3E%3Ctext x=%2250%22 y=%2260%22 text-anchor=%22middle%22 font-size=%2246%22 fill=%22%230066ff%22%3E🦁%3C/text%3E%3C/svg%3E'"
+            />
+        </div>
+
+        <!-- BRAND -->
+        <div class="brand-name">𝙅𝘼𝙂𝙐𝘼𝙍 <span class="highlight">𝙋𝘼𝙉𝙉𝙀𝙇</span></div>
+        <div class="brand-sub">Premium Trading Signals</div>
+
+        <div class="elite-badge">🏆 India's #1 Channel</div>
+        <div class="divider"></div>
+
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">1.2M+</div>
+                <div class="stat-label">Traders</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">94%</div>
+                <div class="stat-label">Win Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Live</div>
+            </div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="btn-group">
+            <button class="btn-primary" id="joinBtnPrimary">
+                <svg viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                Join Telegram Now
+            </button>
+
+            <button class="btn-secondary" id="joinBtnSecondary">
+                <svg viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                Open in Telegram
+            </button>
+        </div>
+
+        <!-- TIMER -->
+        <div class="timer-section">
+            <span class="timer-icon">⚡</span>
+            <span class="timer-text">Auto-redirect in</span>
+            <span class="timer-count" id="timerDisplay">10</span>
+            <span class="timer-text">sec</span>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="features">
+            <div class="feature-item">
+                <span class="feature-icon">📈</span>
+                <span class="feature-label">Signals</span>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">🧠</span>
+                <span class="feature-label">AI</span>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">🏆</span>
+                <span class="feature-label">94% Win</span>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">⚡</span>
+                <span class="feature-label">Instant</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================
+    SCRIPT - REDIRECT + PIXEL TRACKING
+    ============================================ -->
+    <script>
+        (function() {
+            const TG_URL = 'https://t.me/+E0ASZ1crKLhkNDE1';
+            const timerDisplay = document.getElementById('timerDisplay');
+            const btnPrimary = document.getElementById('joinBtnPrimary');
+            const btnSecondary = document.getElementById('joinBtnSecondary');
+
+            let seconds = 10;
+            let timerInterval = null;
+            let redirected = false;
+            let pixelFired = false;
+
+            function redirectToTG() {
+                if (redirected) return;
+                redirected = true;
+
+                // Fire pixel on auto-redirect
+                if (typeof fbq !== 'undefined' && !pixelFired) {
+                    pixelFired = true;
+                    fbq('track', 'Lead', {
+                        content_name: 'Jaguar Panel Auto-Redirect',
+                        content_category: 'Telegram Channel',
+                        currency: 'USD',
+                        value: 1.00
+                    });
+                    fbq('trackCustom', 'AutoRedirect', {
+                        redirect_time: '10_seconds',
+                        page: 'Jaguar Panel'
+                    });
+                    console.log('✅ Meta Pixel: Auto-redirect conversion fired');
+                }
+
+                window.location.href = TG_URL;
+            }
+
+            function updateTimer() {
+                timerDisplay.textContent = seconds;
+            }
+
+            function startCountdown() {
+                if (timerInterval) clearInterval(timerInterval);
+                seconds = 10;
+                updateTimer();
+
+                timerInterval = setInterval(function() {
+                    seconds -= 1;
+                    updateTimer();
+
+                    if (seconds <= 0) {
+                        clearInterval(timerInterval);
+                        redirectToTG();
+                    }
+                }, 1000);
+            }
+
+            // Primary button click
+            btnPrimary.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (typeof fbq !== 'undefined' && !pixelFired) {
+                    pixelFired = true;
+                    fbq('track', 'Lead', {
+                        content_name: 'Jaguar Panel - Primary Button',
+                        content_category: 'Telegram Channel',
+                        currency: 'USD',
+                        value: 1.00
+                    });
+                    fbq('trackCustom', 'PrimaryButtonClick', {
+                        button: 'Primary',
+                        page: 'Jaguar Panel'
+                    });
+                    console.log('✅ Meta Pixel: Primary button click fired');
+                }
+                redirectToTG();
+            });
+
+            // Secondary button click
+            btnSecondary.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (typeof fbq !== 'undefined' && !pixelFired) {
+                    pixelFired = true;
+                    fbq('track', 'Lead', {
+                        content_name: 'Jaguar Panel - Secondary Button',
+                        content_category: 'Telegram Channel',
+                        currency: 'USD',
+                        value: 1.00
+                    });
+                    fbq('trackCustom', 'SecondaryButtonClick', {
+                        button: 'Secondary',
+                        page: 'Jaguar Panel'
+                    });
+                    console.log('✅ Meta Pixel: Secondary button click fired');
+                }
+                redirectToTG();
+            });
+
+            startCountdown();
+
+            console.log('✅ Jaguar Panel - Veltrix Style Loaded');
+            console.log('✅ Pixel ID: 1561564572272662');
+            console.log('✅ Tracking: PageView, Lead, Engagement, Button Clicks');
+
+        })();
+    </script>
+
+</body>
+</html>
